@@ -1,0 +1,49 @@
+<%- include('../layouts/main', { body: renderAutoGenerate() }) %>
+
+<% function renderAutoGenerate() { %>
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-xl mt-10 border border-blue-100">
+    <!-- Nổi bật công nghệ AI -->
+    <div class="flex items-center space-x-3 border-b pb-4 mb-6">
+        <div class="bg-gradient-to-tr from-blue-500 to-indigo-600 w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
+            <span class="text-white font-black text-xl">AI</span>
+        </div>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 leading-tight">Gemini Auto-Post</h1>
+            <p class="text-gray-500 text-sm">Tự động viết và tự động xuất bản bằng AI</p>
+        </div>
+    </div>
+    
+    <!-- Thông báo lỗi hoặc thành công -->
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="bg-red-50 text-red-700 border-l-4 border-red-500 p-4 mb-6 rounded shadow-sm">
+            <p class="font-bold">Lỗi:</p>
+            <p><%= error %></p>
+        </div>
+    <% } %>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="bg-green-50 text-green-700 border-l-4 border-green-500 p-4 mb-6 rounded shadow-sm">
+            <p class="font-bold">Tuyệt vời!</p>
+            <p><%= success %></p>
+            <a href="/articles" class="text-green-800 underline font-semibold mt-2 inline-block">Xem trang chủ &rarr;</a>
+        </div>
+    <% } %>
+
+    <form action="/articles/admin/auto-generate" method="POST" class="space-y-6">
+        <div>
+            <label class="block text-sm font-bold text-gray-700 mb-2">Chủ đề bài viết mong muốn (Topic)</label>
+            <input type="text" name="topic" required 
+                   class="w-full px-4 py-3 text-lg rounded-lg border border-gray-300 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all font-medium text-blue-900"
+                   placeholder="VD: Phân tích xu hướng công nghệ Web 2026...">
+        </div>
+        
+        <div class="pt-2">
+            <button type="submit" 
+                    onclick="this.innerText='AI Đang Viết... Xin Chờ 10-15 Giây';"
+                    class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 text-lg uppercase tracking-wide">
+                ✨ Kích Hoạt AI Tự Động Viết & Đăng
+            </button>
+        </div>
+    </form>
+</div>
+<% } %>

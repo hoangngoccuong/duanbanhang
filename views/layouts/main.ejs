@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Website Tin Tức</title>
+    <!-- Trỏ đến CSS đã build của Tailwind -->
+    <link href="/css/output.css" rel="stylesheet">
+    <!-- Sử dụng Google Font "Inter" -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header / Navbar với Tông màu Xanh Dương tin cậy -->
+    <nav class="bg-blue-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/articles" class="font-bold text-2xl tracking-wider uppercase">V-NEWS</a>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="/articles" class="hover:bg-blue-700 px-3 py-2 rounded-md font-medium transition-colors">Kinh Doanh</a>
+                            <a href="/articles" class="hover:bg-blue-700 px-3 py-2 rounded-md font-medium transition-colors">Công Nghệ</a>
+                            <a href="/articles" class="hover:bg-blue-700 px-3 py-2 rounded-md font-medium transition-colors">Thế Giới</a>
+                            <a href="/articles/admin/auto-generate" class="text-blue-200 hover:text-white font-bold px-3 py-2 border-l border-blue-700 ml-2 pl-4 flex items-center transition-colors">
+                                ✨ AI Auto-Post
+                            </a>
+                            <a href="/articles/create" class="bg-blue-600 hover:bg-blue-500 px-3 py-2 rounded-md font-medium transition-colors border border-blue-400 shadow ml-2">Đăng Bài</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 min-h-screen">
+        <%- body %> <!-- Mã HTML của từng trang sẽ chèn vào đây -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center">
+        <p>&copy; 2026 Mạng báo chí V-NEWS. Thiết kế với EJS & Tailwind.</p>
+    </footer>
+
+</body>
+</html>

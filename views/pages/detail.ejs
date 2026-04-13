@@ -1,0 +1,36 @@
+<div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-lg">
+    
+    <div class="mb-8">
+        <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-4 py-1.5 rounded-full uppercase">
+            <%= article.category || 'Tin Tức' %>
+        </span>
+    </div>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+        <%= article.title %>
+    </h1>
+    
+    <div class="flex items-center text-gray-500 text-sm mb-10 border-b pb-6">
+        <span>Tác giả: <b>Admin</b></span>
+        <span class="mx-3">&bull;</span>
+        <span>Đăng lúc: <%= new Date(article.createdAt).toLocaleString('vi-VN') %></span>
+    </div>
+
+    <!-- Ảnh minh họa to -->
+    <figure class="mb-10 rounded-xl overflow-hidden shadow-md">
+        <img src="<%= article.imageUrl || 'https://images.unsplash.com/photo-1495020689067-958852a7765e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80' %>" 
+             alt="Cover Image" class="w-full h-auto object-cover">
+    </figure>
+
+    <!-- Nội dung chính -->
+    <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed indent-8">
+        <p class="font-semibold text-xl mb-6 text-gray-900"><%= article.summary %></p>
+        <div class="mt-4">
+            <%- article.content %> <!-- InnerHTML an toàn -->
+        </div>
+    </div>
+    
+    <div class="mt-12 pt-6 border-t font-medium">
+        <a href="/articles" class="text-blue-600 hover:text-blue-800 flex items-center">&larr; Quay lại trang chủ</a>
+    </div>
+</div>
